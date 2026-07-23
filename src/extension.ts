@@ -1,4 +1,5 @@
 import * as vscode from 'vscode';
+import { registerCliConfigDetection } from './cliConfig';
 import { registerCodeActions } from './codeAction';
 import { registerCodeCompletition } from './codeCompletition';
 import { registerDiagnostics } from './diagnostics';
@@ -22,6 +23,7 @@ export async function activate(context: vscode.ExtensionContext) {
 	globalContext = context;
 	initializeProject(context);
 	registerConfigurationMenu(context);
+	registerCliConfigDetection(context);
 	registerCodeCompletition(context);
 	registerCodeActions(context);
 	registerHoverProvider(context);

@@ -18,6 +18,10 @@ Here is a short description of all available features:
 - **Project Details**: View project statistics, languages, namespaces, and translation hosting resources.
 - **Code Actions**: Create, convert, update, and rename translation keys from selected text in your code.
 - **Code Completion**: Get intelligent suggestions for translation keys as you type.
+- **Translation Hover**: Hover over a translation key in your code to preview its translations in every language.
+- **Inline Translations**: See the translated text right next to a translation key in your code (togglable via `simplelocalize.showInlineTranslations`).
+- **Missing Translation Warnings**: Get a warning underline on translation keys that aren't translated into all project languages yet.
+- **simplelocalize.yml Detection**: Automatically detects a CLI `simplelocalize.yml` config file in your workspace and offers to configure the extension from its API key.
 - **Open in Web UI**: Quick access to various tabs of your SimpleLocalize project in the web UI.
 - **CLI Integration**: Execute common SimpleLocalize CLI commands from the Command Palette.
 
