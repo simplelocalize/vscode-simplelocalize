@@ -1,6 +1,7 @@
 import * as vscode from 'vscode';
 import { registerCodeActions } from './codeAction';
 import { registerCodeCompletition } from './codeCompletition';
+import { registerDiagnostics } from './diagnostics';
 import { registerHoverProvider } from './hoverProvider';
 import { registerInlayHints } from './inlayHints';
 import { registerActionsMenu } from './menuCliActions';
@@ -25,6 +26,7 @@ export async function activate(context: vscode.ExtensionContext) {
 	registerCodeActions(context);
 	registerHoverProvider(context);
 	registerInlayHints(context);
+	registerDiagnostics(context);
 	registerActionsMenu(context);
 	registerWebUiActionsMenu(context);
 	registerTranslationsList(context);
