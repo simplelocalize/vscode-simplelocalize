@@ -20,6 +20,8 @@ Here is a short description of all available features:
 - **Code Completion**: Get intelligent suggestions for translation keys as you type.
 - **Open in Web UI**: Quick access to various tabs of your SimpleLocalize project in the web UI.
 - **CLI Integration**: Execute common SimpleLocalize CLI commands from the Command Palette.
+- **Import & Export via API**: Import and export translation files directly through the SimpleLocalize API, without needing the CLI.
+- **Configuration Files Detection**: Automatically detects your CLI (`simplelocalize.yml`) and GitHub App (`simplelocalize-github.yml`) configuration files, with quick actions to create or open them.
 
 These features streamline the localization process, making it easier to manage translations within your development workflow.
 
@@ -129,6 +131,23 @@ https://github.com/user-attachments/assets/177f6a69-4cce-4ca2-91a4-93276cd2ce89
 
 > The extension requires to have [SimpleLocalize CLI](https://simplelocalize.io/command-line-tool/) installed on your machine.
 
+### Import & Export via API
+
+Import and export translation files directly through the [SimpleLocalize API](https://api.simplelocalize.io/openapi/docs) — no CLI installation required.
+
+- **Import translations**: Pick a local file, its format and import options (and optionally a language key / namespace), and upload it straight to your project.
+- **Export translations**: Choose a format, export options, languages and sort order, then download the generated file(s) to a folder of your choice.
+
+Both actions are available from the Translations sidebar toolbar (`...` menu) and the Command Palette.
+
+### Configuration Files Detection
+
+The extension detects two configuration files in your workspace root and shows their status under **Project → Configuration Files**:
+
+- **CLI configuration file** (`simplelocalize.yml`) — used by [SimpleLocalize CLI](https://simplelocalize.io/docs/cli/configuration/). When present, CLI commands run from this extension automatically use it (`-c simplelocalize.yml`) instead of passing `--apiKey`.
+- **GitHub App configuration file** (`simplelocalize-github.yml`) — used by the [SimpleLocalize GitHub App](https://simplelocalize.io/docs/integrations/github-app/) to automate uploads, downloads and pull requests from GitHub.
+
+Clicking either entry opens the existing file, or scaffolds a starter file (with your project's API key pre-filled for the CLI configuration) if it doesn't exist yet.
 
 ## Requirements
 
@@ -169,3 +188,9 @@ Initial release of SimpleLocalize VSC Extension
 - Added option to publish translations
 - Added recent activity
 - Added showing tags and descriptions
+
+### 1.2.X
+
+- Added import and export of translation files via the SimpleLocalize API
+- Added detection of CLI (`simplelocalize.yml`) and GitHub App (`simplelocalize-github.yml`) configuration files
+- CLI commands now use the detected `simplelocalize.yml` configuration file automatically when present

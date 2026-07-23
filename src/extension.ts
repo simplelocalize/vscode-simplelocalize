@@ -10,6 +10,8 @@ import { registerSidebarTranslations as registerTranslationsList } from './sideb
 import { registerWelcomePage } from './welcomePage';
 import { registerWebUiActionsMenu } from './menuWebActions';
 import { registerSidebarActivity } from './sidebarActivity';
+import { registerImportExportMenu } from './menuImportExport';
+import { registerCliConfiguration } from './cliConfiguration';
 let globalContext: vscode.ExtensionContext;
 
 export const onProjectChanged = new vscode.EventEmitter<void>();
@@ -21,7 +23,9 @@ export async function activate(context: vscode.ExtensionContext) {
 	registerConfigurationMenu(context);
 	registerCodeCompletition(context);
 	registerCodeActions(context);
+	registerCliConfiguration(context);
 	registerActionsMenu(context);
+	registerImportExportMenu(context);
 	registerWebUiActionsMenu(context);
 	registerTranslationsList(context);
 	registerSidebarProject(context);

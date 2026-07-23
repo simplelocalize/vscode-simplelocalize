@@ -1,5 +1,7 @@
 import axios, { AxiosInstance } from 'axios';
-import { AutoTranslateJob, KeyNamespace, ProjectActivity, ProjectDetails, ProjectDetailsItem } from './apiTypes';
+import * as fs from 'fs';
+import FormData = require('form-data');
+import { AutoTranslateJob, DownloadableFile, ImportFileResponse, KeyNamespace, ProjectActivity, ProjectDetails, ProjectDetailsItem } from './apiTypes';
 
 const API_BASE_URL = 'https://api.simplelocalize.io/api';
 const CLIENT_NAME = 'vsc-extension';
@@ -208,6 +210,56 @@ class ProjectAPI {
             await this.api.post(`/v2/environments/${environment}/publish`);
         } catch (error) {
             console.error('Error publishing translations:', error);
+            throw error;
+        }
+    }
+
+    // Import a translation file via the API (https://api.simplelocalize.io/openapi/docs)
+    async importFile(filePath: string, uploadFormat: string, importOptions: string[] = [], languageKey?: string, namespace?: string): Promise<ImportFileResponse> {
+        try {
+            const form = new FormData();
+            form.append('file', fs.createReadStream(filePath));
+
+            const params: Record<string, any> = { uploadFormat };
+            if (importOptions.length > 0) {
+                params.importOptions = importOptions;
+            }
+            if (languageKey) {
+                params.languageKey = languageKey;
+            }
+            if (namespace) {
+                params.namespace = namespace;
+            }
+
+            const response = await this.api.post('/v2/import', form, {
+                params,
+                headers: form.getHeaders()
+            });
+            return response?.data?.data;
+        } catch (error) {
+            console.error('Error importing translation file:', error);
+            throw error;
+        }
+    }
+
+    // Export translation files via the API (https://api.simplelocalize.io/openapi/docs)
+    async exportFiles(downloadFormat: string, downloadOptions: string[] = [], languageKeys: string[] = [], sort?: string): Promise<DownloadableFile[]> {
+        try {
+            const params: Record<string, any> = { downloadFormat };
+            if (downloadOptions.length > 0) {
+                params.downloadOptions = downloadOptions;
+            }
+            if (languageKeys.length > 0) {
+                params.languageKeys = languageKeys;
+            }
+            if (sort) {
+                params.sort = sort;
+            }
+
+            const response = await this.api.get('/v4/export', { params });
+            return response?.data?.data?.files || [];
+        } catch (error) {
+            console.error('Error exporting translation files:', error);
             throw error;
         }
     }

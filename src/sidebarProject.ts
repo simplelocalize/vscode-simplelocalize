@@ -1,9 +1,11 @@
 import * as vscode from 'vscode';
+import * as path from 'path';
 import { ProjectAPI } from './api';
 import { getProjectApiKey, onContentChanged, onProjectChanged } from './extension';
 import { createMessageEntry } from './utils';
 import { repository } from './repository';
 import { ProjectDetails } from './apiTypes';
+import { findCliConfigFile, findGitHubAppConfigFile, onConfigFilesChanged } from './cliConfiguration';
 
 enum ProjectEntryType {
     PROJECT_NAME = 'project-name',
@@ -11,11 +13,14 @@ enum ProjectEntryType {
     NAMESPACES = 'namespaces',
     CUSTOMERS = 'customers',
     ENVIRONMENTS = 'environments',
+    CONFIG_FILES = 'config-files',
     LANGUAGE = 'language__',
     NAMESPACE = 'namespace__',
     CUSTOMER = 'customer__',
     ENVIRONMENT = 'environment__',
-    RESOURCE = 'resource__'
+    RESOURCE = 'resource__',
+    CONFIG_FILE_CLI = 'config-file__cli',
+    CONFIG_FILE_GITHUB = 'config-file__github'
 }
 
 export function registerSidebarProject(context: vscode.ExtensionContext) {
@@ -72,6 +77,30 @@ export function registerSidebarProject(context: vscode.ExtensionContext) {
                 item.contextValue = ProjectEntryType.ENVIRONMENT + environment.key;
                 return item;
             });
+        }
+
+        if (element?.contextValue === ProjectEntryType.CONFIG_FILES) {
+            const cliConfigPath = findCliConfigFile();
+            const cliItem = new vscode.TreeItem('CLI configuration', vscode.TreeItemCollapsibleState.None);
+            cliItem.description = cliConfigPath ? path.basename(cliConfigPath) : 'Not found — click to create';
+            cliItem.iconPath = new vscode.ThemeIcon(cliConfigPath ? 'check' : 'circle-slash');
+            cliItem.contextValue = ProjectEntryType.CONFIG_FILE_CLI;
+            cliItem.command = {
+                command: 'simplelocalize.cli.openConfigFile',
+                title: 'Open CLI configuration file'
+            };
+
+            const githubConfigPath = findGitHubAppConfigFile();
+            const githubItem = new vscode.TreeItem('GitHub App configuration', vscode.TreeItemCollapsibleState.None);
+            githubItem.description = githubConfigPath ? path.basename(githubConfigPath) : 'Not found — click to create';
+            githubItem.iconPath = new vscode.ThemeIcon(githubConfigPath ? 'check' : 'circle-slash');
+            githubItem.contextValue = ProjectEntryType.CONFIG_FILE_GITHUB;
+            githubItem.command = {
+                command: 'simplelocalize.github.openConfigFile',
+                title: 'Open GitHub App configuration file'
+            };
+
+            return [cliItem, githubItem];
         }
 
         if (element?.contextValue?.startsWith(ProjectEntryType.ENVIRONMENT)) {
@@ -136,6 +165,11 @@ export function registerSidebarProject(context: vscode.ExtensionContext) {
 
         hostingEnvironments.contextValue = ProjectEntryType.ENVIRONMENTS;
         rootElements.push(hostingEnvironments);
+
+        const configFilesItem = new vscode.TreeItem('Configuration Files', vscode.TreeItemCollapsibleState.Collapsed);
+        configFilesItem.iconPath = new vscode.ThemeIcon('gear');
+        configFilesItem.contextValue = ProjectEntryType.CONFIG_FILES;
+        rootElements.push(configFilesItem);
 
         return rootElements;
     };
@@ -324,6 +358,10 @@ export function registerSidebarProject(context: vscode.ExtensionContext) {
 
     onContentChanged.event(() => {
         refresh();
+    });
+
+    onConfigFilesChanged.event(() => {
+        onDidChangeTreeData.fire();
     });
 
     context.subscriptions.push(treeView);

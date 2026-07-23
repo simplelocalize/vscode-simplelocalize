@@ -30,7 +30,7 @@
     "formatjs",
     "arb"
   ],
-  "version": "1.1.0",
+  "version": "1.2.0",
   "engines": {
     "vscode": "^1.93.1"
   },
@@ -135,6 +135,16 @@
           "command": "simplelocalize.refreshTree",
           "when": "view == simplelocalize.translationsList",
           "group": "navigation@3"
+        },
+        {
+          "command": "simplelocalize.importTranslations",
+          "when": "view == simplelocalize.translationsList",
+          "group": "1_importExport@1"
+        },
+        {
+          "command": "simplelocalize.exportTranslations",
+          "when": "view == simplelocalize.translationsList",
+          "group": "1_importExport@2"
         },
         {
           "command": "simplelocalize.refreshProject",
@@ -341,6 +351,32 @@
         "title": "SimpleLocalize CLI: Pull translations from Hosting"
       },
       {
+        "command": "simplelocalize.importTranslations",
+        "title": "SimpleLocalize: Import translations (via API)",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "simplelocalize.exportTranslations",
+        "title": "SimpleLocalize: Export translations (via API)",
+        "icon": "$(desktop-download)"
+      },
+      {
+        "command": "simplelocalize.cli.openConfigFile",
+        "title": "SimpleLocalize CLI: Open configuration file"
+      },
+      {
+        "command": "simplelocalize.cli.createConfigFile",
+        "title": "SimpleLocalize CLI: Create configuration file"
+      },
+      {
+        "command": "simplelocalize.github.openConfigFile",
+        "title": "SimpleLocalize GitHub App: Open configuration file"
+      },
+      {
+        "command": "simplelocalize.github.createConfigFile",
+        "title": "SimpleLocalize GitHub App: Create configuration file"
+      },
+      {
         "command": "simplelocalize.web.translations",
         "title": "SimpleLocalize: Go to Translations",
         "icon": "$(globe)"
@@ -398,6 +434,7 @@
   },
   "dependencies": {
     "axios": "^1.7.7",
+    "form-data": "^4.0.0",
     "luxon": "^3.6.1",
     "openapi-typescript": "^7.4.3"
   }
