@@ -45,7 +45,13 @@
   "contributes": {
     "configuration": {
       "title": "SimpleLocalize",
-      "properties": {}
+      "properties": {
+        "simplelocalize.showInlineTranslations": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show translation values inline next to translation keys in the editor (inlay hints)."
+        }
+      }
     },
     "viewsContainers": {
       "activitybar": [
