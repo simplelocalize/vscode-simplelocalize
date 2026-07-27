@@ -45,13 +45,7 @@
   "contributes": {
     "configuration": {
       "title": "SimpleLocalize",
-      "properties": {
-        "simplelocalize.showInlineTranslations": {
-          "type": "boolean",
-          "default": true,
-          "description": "Show translation values inline next to translation keys in the editor (inlay hints)."
-        }
-      }
+      "properties": {}
     },
     "viewsContainers": {
       "activitybar": [
@@ -379,10 +373,6 @@
       {
         "command": "simplelocalize.initialConfiguration",
         "title": "SimpleLocalize: Initial configuration"
-      },
-      {
-        "command": "simplelocalize.useCliConfig",
-        "title": "SimpleLocalize: Configure from simplelocalize.yml"
       }
     ]
   },
@@ -395,7 +385,6 @@
     "test": "vscode-test"
   },
   "devDependencies": {
-    "@types/js-yaml": "^4.0.9",
     "@types/luxon": "^3.6.2",
     "@types/mocha": "^10.0.9",
     "@types/node": "20.x",
@@ -409,7 +398,6 @@
   },
   "dependencies": {
     "axios": "^1.7.7",
-    "js-yaml": "^4.3.0",
     "luxon": "^3.6.1",
     "openapi-typescript": "^7.4.3"
   }

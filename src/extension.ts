@@ -1,10 +1,6 @@
 import * as vscode from 'vscode';
-import { registerCliConfigDetection } from './cliConfig';
 import { registerCodeActions } from './codeAction';
 import { registerCodeCompletition } from './codeCompletition';
-import { registerDiagnostics } from './diagnostics';
-import { registerHoverProvider } from './hoverProvider';
-import { registerInlayHints } from './inlayHints';
 import { registerActionsMenu } from './menuCliActions';
 import { initializeProject, registerConfigurationMenu } from './menuConfiguration';
 import { repository } from './repository';
@@ -23,12 +19,8 @@ export async function activate(context: vscode.ExtensionContext) {
 	globalContext = context;
 	initializeProject(context);
 	registerConfigurationMenu(context);
-	registerCliConfigDetection(context);
 	registerCodeCompletition(context);
 	registerCodeActions(context);
-	registerHoverProvider(context);
-	registerInlayHints(context);
-	registerDiagnostics(context);
 	registerActionsMenu(context);
 	registerWebUiActionsMenu(context);
 	registerTranslationsList(context);
