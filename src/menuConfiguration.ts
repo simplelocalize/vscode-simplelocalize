@@ -1,6 +1,5 @@
 import * as vscode from 'vscode';
 import { PersonalAPI, ProjectAPI } from './api';
-import { configureFromCliConfigFile } from './cliConfig';
 import { clearAll, getPersonalToken, getProjectApiKey, updatePersonalToken, updateProject } from './extension';
 import { repository } from './repository';
 
@@ -139,11 +138,6 @@ export async function registerConfigurationMenu(context: vscode.ExtensionContext
                 label: 'Setup Project',
                 detail: "Confgure the project for this workspace.",
                 action: requestProjectConfiguration
-            },
-            {
-                label: 'Setup from simplelocalize.yml',
-                detail: "Configure the project for this workspace using the API key from a simplelocalize.yml file.",
-                action: configureFromCliConfigFile
             },
             {
                 label: 'Clear Settings',
