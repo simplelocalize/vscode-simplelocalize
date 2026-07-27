@@ -1,5 +1,5 @@
 import axios, { AxiosInstance } from 'axios';
-import { AutoTranslateJob, KeyNamespace, ProjectActivity, ProjectDetails, ProjectDetailsItem } from './apiTypes';
+import { AutoTranslateJob, KeyNamespace, ProjectActivity, ProjectDetails, ProjectDetailsItem, TranslationSearchResult } from './apiTypes';
 
 const API_BASE_URL = 'https://api.simplelocalize.io/api';
 const CLIENT_NAME = 'vsc-extension';
@@ -64,6 +64,23 @@ class ProjectAPI {
             return response?.data?.data || [];
         } catch (error) {
             console.error('Error fetching translations:', error);
+            throw error;
+        }
+    }
+
+    // Search translation keys by their translated text (server requires at least 3 characters).
+    async searchTranslationsByText(text: string, language?: string): Promise<TranslationSearchResult[]> {
+        try {
+            const response = await this.api.get('/v2/translations', {
+                params: {
+                    text,
+                    language,
+                    baseOnly: true
+                }
+            });
+            return response?.data?.data || [];
+        } catch (error) {
+            console.error('Error searching translations:', error);
             throw error;
         }
     }

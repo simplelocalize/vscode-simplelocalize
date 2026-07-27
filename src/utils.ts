@@ -1,6 +1,19 @@
 
 import * as vscode from 'vscode';
+import { getProjectToken } from './extension';
 import { repository, TranslationKey } from './repository';
+
+export const buildTranslationKeyWebUiUrl = (key: string, namespace: string = ""): string => {
+    const projectToken = getProjectToken();
+    return `https://simplelocalize.io/dashboard/projects/?id=${projectToken}&translationKey.condition=EXACT_MATCH&translationKey.text=${encodeURIComponent(key)}&translationKey.caseSensitive=true&namespace=${encodeURIComponent(namespace)}`;
+};
+
+export const getDefaultLanguageKey = (): string | undefined => {
+    const project = repository.findProjectDetails();
+    const languages = project?.languages || [];
+    const defaultLanguage = languages.find(lang => lang.isDefault) || languages[0];
+    return defaultLanguage?.key;
+};
 
 export const createMessageEntry = (message: string): vscode.TreeItem => {
     return {

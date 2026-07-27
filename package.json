@@ -30,7 +30,7 @@
     "formatjs",
     "arb"
   ],
-  "version": "1.1.0",
+  "version": "1.2.0",
   "engines": {
     "vscode": "^1.93.1"
   },
@@ -45,7 +45,22 @@
   "contributes": {
     "configuration": {
       "title": "SimpleLocalize",
-      "properties": {}
+      "properties": {
+        "simplelocalize.showInlineTranslations": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the default language translation inline next to matching translation keys in the editor."
+        }
+      }
+    },
+    "icons": {
+      "simplelocalize-logo": {
+        "description": "SimpleLocalize logo",
+        "default": {
+          "fontPath": "media/font/simplelocalize-icons.woff",
+          "fontCharacter": "\\F101"
+        }
+      }
     },
     "viewsContainers": {
       "activitybar": [
@@ -341,6 +356,18 @@
         "title": "SimpleLocalize CLI: Pull translations from Hosting"
       },
       {
+        "command": "simplelocalize.cli.generateConfig",
+        "title": "SimpleLocalize CLI: Open or generate simplelocalize.yml"
+      },
+      {
+        "command": "simplelocalize.findUnusedKeys",
+        "title": "SimpleLocalize: Find unused translation keys"
+      },
+      {
+        "command": "simplelocalize.insertTranslationKey",
+        "title": "SimpleLocalize: Insert translation key"
+      },
+      {
         "command": "simplelocalize.web.translations",
         "title": "SimpleLocalize: Go to Translations",
         "icon": "$(globe)"
@@ -380,11 +407,13 @@
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
+    "build:icons": "fantasticon media/icons -o media/font -n simplelocalize-icons -t woff -g json --normalize --font-height 300",
     "pretest": "npm run compile && npm run lint",
     "lint": "eslint src",
     "test": "vscode-test"
   },
   "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
     "@types/luxon": "^3.6.2",
     "@types/mocha": "^10.0.9",
     "@types/node": "20.x",
@@ -394,10 +423,12 @@
     "@vscode/test-cli": "^0.0.10",
     "@vscode/test-electron": "^2.4.1",
     "eslint": "^9.13.0",
+    "fantasticon": "^4.1.0",
     "typescript": "^5.6.3"
   },
   "dependencies": {
     "axios": "^1.7.7",
+    "js-yaml": "^4.3.0",
     "luxon": "^3.6.1",
     "openapi-typescript": "^7.4.3"
   }

@@ -1,9 +1,9 @@
 import * as vscode from 'vscode';
 import { ProjectAPI } from './api';
 import { ProjectDetails } from './apiTypes';
-import { getProjectApiKey, getProjectToken, onContentChanged, onProjectChanged } from './extension';
+import { getProjectApiKey, onContentChanged, onProjectChanged } from './extension';
 import { repository } from './repository';
-import { createMessageEntry, createQuickPickLanguageItems, createQuickPickNamespacesItems, isProjectWithNamespaces } from './utils';
+import { buildTranslationKeyWebUiUrl, createMessageEntry, createQuickPickLanguageItems, createQuickPickNamespacesItems, isProjectWithNamespaces } from './utils';
 import { Key } from 'readline';
 
 enum TreeKeyType {
@@ -484,10 +484,9 @@ export function registerSidebarTranslations(context: vscode.ExtensionContext) {
         if (!item) {
             return;
         }
-        const projectToken = getProjectToken();
         const namespace = item?.keyNamespace?.namespace || "";
         const translationKey = item?.keyNamespace?.key;
-        const url = `https://simplelocalize.io/dashboard/projects/?hash=${projectToken}&translationKey.condition=EXACT_MATCH&translationKey.text=${translationKey}&translationKey.caseSensitive=true&namespace=${namespace}`;
+        const url = buildTranslationKeyWebUiUrl(translationKey, namespace);
         vscode.env.openExternal(vscode.Uri.parse(url));
     });;
 
