@@ -1,6 +1,7 @@
 import * as vscode from 'vscode';
 import { repository, TranslationKey } from './repository';
 import { onContentChanged, onProjectChanged } from './extension';
+import { isFeatureEnabled } from './utils';
 
 export class SimpleLocalizeCompletionProvider implements vscode.CompletionItemProvider {
 
@@ -23,6 +24,9 @@ export class SimpleLocalizeCompletionProvider implements vscode.CompletionItemPr
 		token: vscode.CancellationToken,
 		context: vscode.CompletionContext
 	): vscode.CompletionItem[] {
+		if (!isFeatureEnabled('enableCodeCompletion')) {
+			return [];
+		}
 		return this.translationKeys.map(entry => {
 			const { translationKey, namespace } = entry;
 			const item = new vscode.CompletionItem(translationKey, vscode.CompletionItemKind.Keyword);

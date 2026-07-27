@@ -1,6 +1,7 @@
 import * as vscode from 'vscode';
 import { getProjectApiKey, onContentChanged, onProjectChanged } from './extension';
 import { repository } from './repository';
+import { affectsFeatureConfiguration, isFeatureEnabled } from './utils';
 
 let statusBarItem: vscode.StatusBarItem;
 
@@ -12,6 +13,12 @@ function formatPercentage(value: number | undefined): string | undefined {
 }
 
 function refresh(): void {
+    if (!isFeatureEnabled('enableStatusBarItem')) {
+        statusBarItem.hide();
+        return;
+    }
+    statusBarItem.show();
+
     const apiKey = getProjectApiKey();
     if (!apiKey) {
         statusBarItem.text = '$(simplelocalize-logo) SimpleLocalize';
@@ -38,6 +45,11 @@ export function registerStatusBar(context: vscode.ExtensionContext): void {
     onProjectChanged.event(refresh);
     onContentChanged.event(refresh);
 
+    context.subscriptions.push(vscode.workspace.onDidChangeConfiguration(event => {
+        if (affectsFeatureConfiguration(event, 'enableStatusBarItem')) {
+            refresh();
+        }
+    }));
+
     refresh();
-    statusBarItem.show();
 }

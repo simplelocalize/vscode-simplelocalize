@@ -3,9 +3,30 @@ import * as vscode from 'vscode';
 import { getProjectToken } from './extension';
 import { repository, TranslationKey } from './repository';
 
+const CONFIG_SECTION = 'simplelocalize';
+
+// Central switch for every per-feature setting under the "SimpleLocalize" settings section, so
+// feature modules don't each re-implement getConfiguration() boilerplate.
+export const isFeatureEnabled = (key: string, defaultValue: boolean = true): boolean => {
+    return vscode.workspace.getConfiguration(CONFIG_SECTION).get<boolean>(key, defaultValue);
+};
+
+export const affectsFeatureConfiguration = (event: vscode.ConfigurationChangeEvent, key: string): boolean => {
+    return event.affectsConfiguration(`${CONFIG_SECTION}.${key}`);
+};
+
+export const openExtensionSettings = (): void => {
+    vscode.commands.executeCommand('workbench.action.openSettings', '@ext:SimpleLocalize.simplelocalize');
+};
+
 export const buildTranslationKeyWebUiUrl = (key: string, namespace: string = ""): string => {
     const projectToken = getProjectToken();
     return `https://simplelocalize.io/dashboard/projects/?id=${projectToken}&translationKey.condition=EXACT_MATCH&translationKey.text=${encodeURIComponent(key)}&translationKey.caseSensitive=true&namespace=${encodeURIComponent(namespace)}`;
+};
+
+export const buildTranslationsSearchWebUiUrl = (query: string): string => {
+    const projectToken = getProjectToken();
+    return `https://simplelocalize.io/dashboard/projects/?id=${projectToken}&tab=translations&translation.condition=CONTAINS&translation.text=${encodeURIComponent(query)}`;
 };
 
 export const getDefaultLanguageKey = (): string | undefined => {

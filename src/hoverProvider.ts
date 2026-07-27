@@ -2,7 +2,7 @@ import * as vscode from 'vscode';
 import { findTranslationKeyMatchAtPosition } from './keyMatcher';
 import { findPlaceholderMismatches } from './placeholderValidator';
 import { CachedTranslation, translationsCache } from './translationsCache';
-import { buildTranslationKeyWebUiUrl, getDefaultLanguageKey } from './utils';
+import { buildTranslationKeyWebUiUrl, getDefaultLanguageKey, isFeatureEnabled } from './utils';
 
 const escapeMarkdown = (text: string): string => text.replace(/[\\`*_{}[\]()#+\-.!|>]/g, '\\$&');
 
@@ -25,7 +25,9 @@ export function buildTranslationsMarkdown(key: string, namespace: string, transl
         markdown.appendMarkdown('\n');
     }
 
-    const mismatches = findPlaceholderMismatches(translations, getDefaultLanguageKey());
+    const mismatches = isFeatureEnabled('enablePlaceholderMismatchWarnings')
+        ? findPlaceholderMismatches(translations, getDefaultLanguageKey())
+        : [];
     if (mismatches.length > 0) {
         markdown.appendMarkdown('⚠️ **Placeholder mismatch**\n\n');
         for (const mismatch of mismatches) {
@@ -49,6 +51,10 @@ export function buildTranslationsMarkdown(key: string, namespace: string, transl
 
 class SimpleLocalizeHoverProvider implements vscode.HoverProvider {
     async provideHover(document: vscode.TextDocument, position: vscode.Position): Promise<vscode.Hover | undefined> {
+        if (!isFeatureEnabled('enableHoverPreview')) {
+            return undefined;
+        }
+
         const match = findTranslationKeyMatchAtPosition(document, position);
         if (!match) {
             return undefined;

@@ -3,6 +3,7 @@ import { PersonalAPI, ProjectAPI } from './api';
 import { getCliConfig } from './cliConfig';
 import { clearAll, getPersonalToken, getProjectApiKey, updatePersonalToken, updateProject } from './extension';
 import { repository } from './repository';
+import { openExtensionSettings } from './utils';
 
 interface ProjectQuickPickItem extends vscode.QuickPickItem {
     projectToken: string;
@@ -144,6 +145,11 @@ export async function registerConfigurationMenu(context: vscode.ExtensionContext
                 label: getCliConfig() ? 'Open simplelocalize.yml' : 'Generate simplelocalize.yml',
                 detail: "Create or open the SimpleLocalize CLI configuration file for this workspace.",
                 action: () => vscode.commands.executeCommand('simplelocalize.cli.generateConfig')
+            },
+            {
+                label: 'Open Extension Settings',
+                detail: "Toggle individual SimpleLocalize features (hover preview, diagnostics, CodeLens, status bar, and more) on or off.",
+                action: openExtensionSettings
             },
             {
                 label: 'Clear Settings',

@@ -1,14 +1,16 @@
 import * as vscode from 'vscode';
 import { getProjectToken } from './extension';
+import { buildTranslationsSearchWebUiUrl } from './utils';
 
 
 export async function registerWebUiActionsMenu(context: vscode.ExtensionContext) {
 
-    function validateConfiguration() {
+    function validateConfiguration(): boolean {
         if (!getProjectToken()) {
             vscode.window.showErrorMessage("SimpleLocalize extension is not configured.");
-            return;
+            return false;
         }
+        return true;
     }
 
     vscode.commands.registerCommand('simplelocalize.web.translations', async () => {
@@ -39,5 +41,27 @@ export async function registerWebUiActionsMenu(context: vscode.ExtensionContext)
     vscode.commands.registerCommand('simplelocalize.web.settings', async () => {
         validateConfiguration();
         vscode.env.openExternal(vscode.Uri.parse(`https://simplelocalize.io/dashboard/projects/?hash=${getProjectToken()}&tab=settings`));
+    });
+
+    vscode.commands.registerCommand('simplelocalize.web.searchTranslations', async (presetQuery?: string) => {
+        if (!validateConfiguration()) {
+            return;
+        }
+
+        const editor = vscode.window.activeTextEditor;
+        const selectedText = editor && !editor.selection.isEmpty ? editor.document.getText(editor.selection) : "";
+
+        const query = presetQuery || await vscode.window.showInputBox({
+            title: "Search translations in SimpleLocalize",
+            placeHolder: "Enter text to search for in translations",
+            value: selectedText,
+            ignoreFocusOut: true
+        });
+
+        if (!query) {
+            return;
+        }
+
+        vscode.env.openExternal(vscode.Uri.parse(buildTranslationsSearchWebUiUrl(query)));
     });
 }

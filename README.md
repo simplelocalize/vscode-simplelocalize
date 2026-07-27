@@ -109,7 +109,9 @@ We've added a several quick actions to get access to some tabs of the configured
 - **Open Hosting**: Opens the Hosting tab,
 - **Open Activity**: Opens the Activity tab,
 - **Open Data**: Opens the Data tab,
-- **Open Settings**: Opens the Settings tab.
+- **Open Settings**: Opens the Settings tab,
+- **Search translations**: Searches translations by text (defaults to the current editor selection, also
+  available from the editor's right-click menu) and opens the matching results in the Translations tab.
 
 ![SimpleLocalize Web UI shortcuts](media/web-ui-actions.png)
 
@@ -140,6 +142,22 @@ to have the CLI installed to use the full potential of the extension and simplif
 
 Open "SimpleLocalize" sidebar on the left side, go to "Help & Feedback" and click "Configure extension". 
 [Generate a personal token](https://simplelocalize.io/dashboard/security/) in SimpleLocalize, and choose option to configure the token, later choose a project. Now, your extension is ready to use.
+
+## Extension settings
+
+Every feature can be turned on or off individually from VS Code's Settings. Open "SimpleLocalize" sidebar, go to "Help & Feedback" and click "Extension settings" (or run "SimpleLocalize: Open extension settings" from the Command Palette) to jump straight to them.
+
+Available settings:
+
+- `simplelocalize.showInlineTranslations` — show the default language translation inline next to matching translation keys in the editor.
+- `simplelocalize.enableHoverPreview` — show a hover preview with translations for recognized translation keys.
+- `simplelocalize.enableCodeCompletion` — suggest existing translation keys as you type.
+- `simplelocalize.enableMissingKeyDiagnostics` — Problems panel warnings for translation keys used in code that don't exist in SimpleLocalize yet.
+- `simplelocalize.enableTranslationFileCodeLens` — CodeLens above keys in local translation files (JSON/YAML) showing translation completeness.
+- `simplelocalize.enableStatusBarItem` — status bar item showing the active project and translation progress.
+- `simplelocalize.enablePlaceholderMismatchWarnings` — warn when a translation is missing a placeholder (e.g. `{{name}}`) present in the default language, or has an unexpected extra one.
+
+All settings are enabled by default.
 
 ## Contribution
 
@@ -179,4 +197,5 @@ Initial release of SimpleLocalize VSC Extension
 - Added CodeLens on local translation files showing translation completeness
 - Added "Find unused translation keys" and "Insert translation key" commands
 - Added detection and generation support for `simplelocalize.yml` CLI configuration files
+- Added "Search translations in Web UI" command to search translations
 - Fixed "Open in Web UI" not encoding special characters in the translation key/namespace

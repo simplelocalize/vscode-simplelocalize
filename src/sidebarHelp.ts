@@ -1,4 +1,5 @@
 import * as vscode from 'vscode';
+import { openExtensionSettings } from './utils';
 
 export function registerSidebarHelp(context: vscode.ExtensionContext) {
 
@@ -24,6 +25,7 @@ export function registerSidebarHelp(context: vscode.ExtensionContext) {
     const entries: LinkEntry[] = [
         createKeyEntry('Welcome page', 'home', 'welcome-page'),
         createKeyEntry('Configure extension', 'gear', 'configure-extension'),
+        createKeyEntry('Extension settings', 'settings-gear', 'extension-settings'),
         createKeyEntry('GitHub repository', 'mark-github', 'https://github.com/simplelocalize/vscode-simplelocalize'),
         createKeyEntry('Report issue', 'bug', 'https://github.com/simplelocalize/vscode-simplelocalize/issues'),
         createKeyEntry('Feature requests', 'lightbulb', 'https://github.com/simplelocalize/vscode-simplelocalize/issues'),
@@ -56,6 +58,11 @@ export function registerSidebarHelp(context: vscode.ExtensionContext) {
             return;
         }
 
+        if('extension-settings' === link){
+            openExtensionSettings();
+            return;
+        }
+
         if('welcome-page' === link){
             vscode.commands.executeCommand('simplelocalize.welcome');
             return;
@@ -63,6 +70,8 @@ export function registerSidebarHelp(context: vscode.ExtensionContext) {
 
         vscode.env.openExternal(vscode.Uri.parse(link));
     });
+
+    context.subscriptions.push(vscode.commands.registerCommand('simplelocalize.openSettings', openExtensionSettings));
 
     const treeView = vscode.window.createTreeView('simplelocalize.help', {
         treeDataProvider,

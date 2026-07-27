@@ -30,7 +30,7 @@
     "formatjs",
     "arb"
   ],
-  "version": "1.2.0",
+  "version": "1.2.2",
   "engines": {
     "vscode": "^1.93.1"
   },
@@ -50,6 +50,36 @@
           "type": "boolean",
           "default": true,
           "description": "Show the default language translation inline next to matching translation keys in the editor."
+        },
+        "simplelocalize.enableHoverPreview": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a hover preview with translations for recognized translation keys in the editor."
+        },
+        "simplelocalize.enableCodeCompletion": {
+          "type": "boolean",
+          "default": true,
+          "description": "Suggest existing SimpleLocalize translation keys as you type in the editor."
+        },
+        "simplelocalize.enableMissingKeyDiagnostics": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show warnings in the Problems panel for translation keys used in code that don't exist in SimpleLocalize yet."
+        },
+        "simplelocalize.enableTranslationFileCodeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show CodeLens above keys in local translation files (JSON/YAML) with translation completeness."
+        },
+        "simplelocalize.enableStatusBarItem": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a status bar item with the active SimpleLocalize project and translation progress."
+        },
+        "simplelocalize.enablePlaceholderMismatchWarnings": {
+          "type": "boolean",
+          "default": true,
+          "description": "Warn when a translation is missing a placeholder (e.g. {{name}}) present in the default language, or has an unexpected extra one."
         }
       }
     },
@@ -134,7 +164,13 @@
     ],
     "menus": {
       "explorer/context": [],
-      "editor/context": [],
+      "editor/context": [
+        {
+          "command": "simplelocalize.web.searchTranslations",
+          "when": "editorHasSelection",
+          "group": "simplelocalize"
+        }
+      ],
       "view/title": [
         {
           "command": "simplelocalize.addTranslationKey",
@@ -297,6 +333,11 @@
         "icon": "$(gear)"
       },
       {
+        "command": "simplelocalize.openSettings",
+        "title": "SimpleLocalize: Open extension settings",
+        "icon": "$(settings-gear)"
+      },
+      {
         "command": "simplelocalize.refreshProject",
         "title": "SimpleLocalize: Refresh project details in Project View",
         "icon": "$(refresh)"
@@ -396,6 +437,11 @@
         "command": "simplelocalize.web.settings",
         "title": "SimpleLocalize: Go to Settings",
         "icon": "$(globe)"
+      },
+      {
+        "command": "simplelocalize.web.searchTranslations",
+        "title": "SimpleLocalize: Search translations in Web UI",
+        "icon": "$(search)"
       },
       {
         "command": "simplelocalize.initialConfiguration",

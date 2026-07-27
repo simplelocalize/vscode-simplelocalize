@@ -4,7 +4,7 @@ import { onContentChanged, onProjectChanged } from './extension';
 import { findPlaceholderMismatches } from './placeholderValidator';
 import { repository } from './repository';
 import { translationsCache } from './translationsCache';
-import { buildTranslationKeyWebUiUrl, getDefaultLanguageKey } from './utils';
+import { affectsFeatureConfiguration, buildTranslationKeyWebUiUrl, getDefaultLanguageKey, isFeatureEnabled } from './utils';
 
 const SUPPORTED_LANGUAGES = new Set(['json', 'jsonc', 'yaml']);
 const MAX_DOCUMENT_LENGTH = 1_000_000; // skip pathologically large/generated files
@@ -71,6 +71,9 @@ class TranslationsFileCodeLensProvider implements vscode.CodeLensProvider {
     }
 
     async provideCodeLenses(document: vscode.TextDocument): Promise<vscode.CodeLens[]> {
+        if (!isFeatureEnabled('enableTranslationFileCodeLens')) {
+            return [];
+        }
         if (!SUPPORTED_LANGUAGES.has(document.languageId) || document.getText().length > MAX_DOCUMENT_LENGTH) {
             return [];
         }
@@ -108,7 +111,9 @@ class TranslationsFileCodeLensProvider implements vscode.CodeLensProvider {
             const namespace = namespaceByKey.get(key) || '';
             const translations = await translationsCache.getTranslations(key, namespace);
             const translatedCount = translations.filter(entry => entry.text).length;
-            const mismatches = findPlaceholderMismatches(translations, defaultLanguageKey);
+            const mismatches = isFeatureEnabled('enablePlaceholderMismatchWarnings')
+                ? findPlaceholderMismatches(translations, defaultLanguageKey)
+                : [];
 
             const title = translations.length > 0
                 ? `SimpleLocalize: ${translatedCount}/${translations.length} languages translated${mismatches.length > 0 ? ' · ⚠️ placeholder mismatch' : ''}`
@@ -134,4 +139,10 @@ export function registerTranslationsFileCodeLens(context: vscode.ExtensionContex
 
     onContentChanged.event(() => provider.refresh());
     onProjectChanged.event(() => provider.refresh());
+
+    context.subscriptions.push(vscode.workspace.onDidChangeConfiguration(event => {
+        if (affectsFeatureConfiguration(event, 'enableTranslationFileCodeLens') || affectsFeatureConfiguration(event, 'enablePlaceholderMismatchWarnings')) {
+            provider.refresh();
+        }
+    }));
 }

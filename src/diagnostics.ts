@@ -2,6 +2,7 @@ import * as vscode from 'vscode';
 import { getProjectApiKey, onContentChanged, onProjectChanged } from './extension';
 import { findI18nCallOccurrences } from './keyMatcher';
 import { repository } from './repository';
+import { affectsFeatureConfiguration, isFeatureEnabled } from './utils';
 
 const MISSING_KEY_DIAGNOSTIC_CODE = 'simplelocalize-missing-key';
 const DEBOUNCE_MS = 500;
@@ -16,7 +17,7 @@ function refreshDiagnostics(document: vscode.TextDocument): void {
     }
 
     const apiKey = getProjectApiKey();
-    if (!apiKey) {
+    if (!apiKey || !isFeatureEnabled('enableMissingKeyDiagnostics')) {
         diagnosticCollection.delete(document.uri);
         return;
     }
@@ -98,6 +99,13 @@ export function registerDiagnostics(context: vscode.ExtensionContext): void {
         diagnosticCollection.clear();
         refreshAllOpenDocuments();
     });
+
+    context.subscriptions.push(vscode.workspace.onDidChangeConfiguration(event => {
+        if (affectsFeatureConfiguration(event, 'enableMissingKeyDiagnostics')) {
+            diagnosticCollection.clear();
+            refreshAllOpenDocuments();
+        }
+    }));
 
     refreshAllOpenDocuments();
 }

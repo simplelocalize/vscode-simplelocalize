@@ -3,15 +3,10 @@ import { onContentChanged, onProjectChanged } from './extension';
 import { buildTranslationsMarkdown } from './hoverProvider';
 import { findTranslationKeyMatches } from './keyMatcher';
 import { translationsCache } from './translationsCache';
-import { getDefaultLanguageKey } from './utils';
+import { affectsFeatureConfiguration, getDefaultLanguageKey, isFeatureEnabled } from './utils';
 
 const MAX_HINT_LENGTH = 40;
-const CONFIG_SECTION = 'simplelocalize';
 const CONFIG_KEY = 'showInlineTranslations';
-
-function isEnabled(): boolean {
-    return vscode.workspace.getConfiguration(CONFIG_SECTION).get<boolean>(CONFIG_KEY, true);
-}
 
 function truncate(text: string): string {
     if (text.length <= MAX_HINT_LENGTH) {
@@ -30,7 +25,7 @@ export class SimpleLocalizeInlayHintsProvider implements vscode.InlayHintsProvid
     }
 
     async provideInlayHints(document: vscode.TextDocument, range: vscode.Range): Promise<vscode.InlayHint[]> {
-        if (!isEnabled()) {
+        if (!isFeatureEnabled(CONFIG_KEY)) {
             return [];
         }
 
@@ -69,7 +64,7 @@ export function registerInlayHintsProvider(context: vscode.ExtensionContext): vo
     onProjectChanged.event(() => provider.refresh());
 
     context.subscriptions.push(vscode.workspace.onDidChangeConfiguration(event => {
-        if (event.affectsConfiguration(`${CONFIG_SECTION}.${CONFIG_KEY}`)) {
+        if (affectsFeatureConfiguration(event, CONFIG_KEY)) {
             provider.refresh();
         }
     }));
