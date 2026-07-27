@@ -175,7 +175,7 @@ Initial release of SimpleLocalize VSC Extension
 - Added hover previews and inline translations for recognized i18n calls (i18next, vue-i18n, FormatJS, and few others)
 - Added Problems panel warnings (with quick fix) for translation keys used in code but missing in SimpleLocalize
 - Added placeholder/interpolation mismatch checks across languages
-- Added a status bar item showing the active project and translation progress
+- Added a status bar item showing the active project and the number of keys
 - Added CodeLens on local translation files showing translation completeness
 - Added "Find unused translation keys" and "Insert translation key" commands
 - Added detection and generation support for `simplelocalize.yml` CLI configuration files
